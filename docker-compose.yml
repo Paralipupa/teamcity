@@ -1,29 +1,29 @@
 version: "3"
 
 services:
-  teamcity-server:
-    image: jetbrains/teamcity-server
-    container_name: teamcity-server
-    ports:
-      - "8111:8111"
-    environment:
-      VIRTUAL_HOST: bs.chipkineev.ru
-      VIRTUAL_PORT: 8111
-      LETSENCRYPT_HOST: "bs.chipkineev.ru"
-      LETSENCRYPT_EMAIL: "alex@chipkineev.ru"
+  # teamcity-server:
+  #   image: jetbrains/teamcity-server
+  #   container_name: teamcity-server
+  #   ports:
+  #     - "8111:8111"
+  #   environment:
+  #     VIRTUAL_HOST: bs.chipkineev.ru
+  #     VIRTUAL_PORT: 8111
+  #     LETSENCRYPT_HOST: "bs.chipkineev.ru"
+  #     LETSENCRYPT_EMAIL: "alex@chipkineev.ru"
 
-    volumes:
-      - ./server/logs:/opt/teamcity/logs
+  #   volumes:
+  #     - ./server/logs:/opt/teamcity/logs
 
   teamcity-agent:
     image: jetbrains/teamcity-agent
     container_name: teamcity-agent
-    depends_on:
-      - teamcity-server
     environment:
       SERVER_URL: "https://bs.chipkineev.ru/"
     volumes:
       - ./agent:/data/teamcity_agent/conf
+    ports:
+      - "8118:8118"
 
 networks:
   default:
