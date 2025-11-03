@@ -15,15 +15,15 @@ services:
     volumes:
       - ./server/logs:/opt/teamcity/logs
 
-  teamcity-agent:
-    image: jetbrains/teamcity-agent
-    container_name: teamcity-agent
-    depends_on:
-      - teamcity-server
-    environment:
-      SERVER_URL: "http://teamcity-server:8111/"
-    volumes:
-      - ./agent:/data/teamcity_agent/conf
+#  teamcity-agent:
+#    image: jetbrains/teamcity-agent
+#    container_name: teamcity-agent
+#    depends_on:
+#      - teamcity-server
+#    environment:
+#      SERVER_URL: "http://teamcity-server:8111/"
+#    volumes:
+#      - ./agent:/data/teamcity_agent/conf
 
 networks:
   default:
